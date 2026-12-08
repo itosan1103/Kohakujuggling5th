@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Yuji+Syuku&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/aja-logo.PNG" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=20261124">
+<link rel="stylesheet" href="assets/style.css?v=20261208">
 </head>
 <body>
 
@@ -25,6 +25,8 @@
       <div class="nav-item">
         <button class="nav-parent">MENU<span class="caret"></span></button>
         <div class="dropdown">
+          <a href="index.html#about">紅白ジャグリング大会とは</a>
+          <a href="rule.html">競技概要</a>
           <a href="about.html">運営</a>
           <a href="contact.html">お問い合わせ・FAQ</a>
         </div>
@@ -33,15 +35,17 @@
         <button class="nav-parent">出場する<span class="caret"></span></button>
         <div class="dropdown">
           <a href="rule.html">競技概要</a>
-          <a href="entry.html">出場エントリー</a>
           <a href="performer.html">出場者一覧</a>
+          <a href="entry.html">出場エントリー</a>
         </div>
       </div>
       <div class="nav-item">
         <button class="nav-parent">観覧する<span class="caret"></span></button>
         <div class="dropdown">
+          <a href="index.html#watch">観覧方法</a>
           <a href="performer.html">出場者一覧</a>
           <a href="timetable.html">スケジュール</a>
+          <a href="vote.html">投票方法</a>
           <a href="access.html">アクセス</a>
           <a href="goods.html">物販・出店</a>
         </div>
@@ -64,19 +68,23 @@
 <nav class="nav-drawer" id="drawer" aria-hidden="true">
   <button class="acc-parent" data-acc>MENU<span class="caret"></span></button>
   <div class="acc-panel">
+    <a href="index.html#about">紅白ジャグリング大会とは</a>
+    <a href="rule.html">競技概要</a>
     <a href="about.html">運営</a>
     <a href="contact.html">お問い合わせ・FAQ</a>
   </div>
   <button class="acc-parent" data-acc>出場する<span class="caret"></span></button>
   <div class="acc-panel">
     <a href="rule.html">競技概要</a>
-    <a href="entry.html">出場エントリー</a>
     <a href="performer.html">出場者一覧</a>
+    <a href="entry.html">出場エントリー</a>
   </div>
   <button class="acc-parent" data-acc>観覧する<span class="caret"></span></button>
   <div class="acc-panel">
+    <a href="index.html#watch">観覧方法</a>
     <a href="performer.html">出場者一覧</a>
     <a href="timetable.html">スケジュール</a>
+    <a href="vote.html">投票方法</a>
     <a href="access.html">アクセス</a>
     <a href="goods.html">物販・出店</a>
   </div>
@@ -101,6 +109,10 @@
       <div class="hero-bottom">
         <p class="hero-meta"><b>2026年12月12日 (土) - 13日 (日)</b><br>愛知県名古屋市 南文化小劇場 ホール</p>
         <!--<a href="entry.html" class="hero-cta-btn">出場エントリー →</a>-->
+        <div class="hero-quick">
+          <a href="performer.html" class="hero-cta-btn">出場者一覧 →</a>
+          <a href="timetable.html" class="hero-cta-btn outline">スケジュール →</a>
+        </div>
       </div>
     </div>
   </div>
@@ -139,11 +151,15 @@
       <p>そして、勝敗を決めるのは、会場の皆様の<strong>「観客投票」</strong>です。</p>
       <p>第5回となる今回も、皆様に楽しんでいただける大会を目指して企画・運営してまいります。皆様のご出場・ご来場を心よりお待ちしております。</p>
     </div>
+    <div class="cta-row">
+      <a href="rule.html" class="cta-btn outline">競技概要を見る</a>
+    </div>
   </div>
 </section>
 
 <!-- ========== ご出場をお考えの方へ ========== -->
-<section class="section-block" id="join">
+<!-- ▼ エントリー受付終了につき非表示（再表示するときは hidden を消す）▼ -->
+<section class="section-block" id="join" hidden>
   <div class="container fade-in">
     <div class="sec-head">
       <div class="ja"><span class="accent">ご出場</span>をお考えの方へ</div>
@@ -157,15 +173,71 @@
 </section>
 
 <!-- ========== ご観覧をお考えの方へ ========== -->
-<section class="section-block alt" id="watch">
+<section class="section-block" id="watch">
   <div class="container fade-in">
     <div class="sec-head">
       <div class="ja"><span class="accent">ご観覧</span>をお考えの方へ</div>
     </div>
-    <p>本大会は観覧無料・事前予約不要・全席自由席となっておりますので、当日直接会場までお越しください。会場アクセスやスケジュールは専用ページをご覧ください。</p>
+    <p>本大会は観覧無料・事前予約不要・全席自由席となっておりますので、当日直接会場までお越しください。会場アクセスやスケジュール、投票方法は専用ページをご覧ください。</p>
     <div class="cta-row">
       <a href="access.html" class="cta-btn outline">会場アクセスを見る</a>
       <a href="timetable.html" class="cta-btn outline">スケジュールを見る</a>
+      <a href="vote.html" class="cta-btn outline">投票方法を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== スポンサー ========== -->
+<section class="section-block alt" id="sponsor">
+  <div class="container fade-in">
+    <div class="sec-head">
+      <div class="ja"><span class="accent">スポンサー</span></div>
+    </div>
+    <p>本大会は多くのスポンサーの皆様にご協賛いただき、開催しております。</p>
+  </div>
+
+  <!-- ▼ スポンサーロゴの帯（右から左へ流れ続ける）
+       ・ロゴを追加・削除するときは、下の2つの <ul> の両方を同じ並びにそろえてください
+       ・2つ目の <ul> は切れ目なくループさせるための複製です（読み上げ対象外のため alt は空、リンクは tabindex="-1"）
+       ・各ロゴは sponsor.html の紹介カードへのリンクです。追加するときは sponsor.html の sponsor-item にも同じ id を付けてください ▼ -->
+  <div class="sponsor-marquee fade-in">
+    <div class="sponsor-marquee-track">
+      <ul class="sponsor-marquee-list">
+        <li><a href="sponsor.html#sponsor-jugunagi"><img src="assets/sponsors/じゃぐなぎ.JPG" alt="浜松スポーツジャグリングサークルじゃぐなぎ"></a></li>
+        <li><a href="sponsor.html#sponsor-haga"><img src="assets/sponsors/芳賀飯店.png" alt="芳賀飯店"></a></li>
+        <li><a href="sponsor.html#sponsor-haruka"><img src="assets/sponsors/MUSEUM.jpg" alt="パフォーマンスサークルHaruka「MUSEUM」"></a></li>
+        <li><a href="sponsor.html#sponsor-harepizza"><img src="assets/sponsors/晴れピザ.png" alt="晴れピザ"></a></li>
+        <li><a href="sponsor.html#sponsor-japsa"><img src="assets/sponsors/全日本皿回し協会.png" alt="全日本皿回し協会"></a></li>
+        <li><a href="sponsor.html#sponsor-kiboshido"><img src="assets/sponsors/貴星堂.jpg" alt="貴星堂"></a></li>
+        <li><a href="sponsor.html#sponsor-latte"><img src="assets/sponsors/らて.png" alt="らて"></a></li>
+        <li><a href="sponsor.html#sponsor-03sedai"><img src="assets/sponsors/03世代動画 in JJF2026.png" alt="03世代動画 in JJF2026 運営"></a></li>
+        <li><a href="sponsor.html#sponsor-shinshu"><img src="assets/sponsors/信州ジャグリング劇場.jpg" alt="信州ジャグリング劇場"></a></li>
+        <li><a href="sponsor.html#sponsor-asama"><img src="assets/sponsors/浅間温泉ジャグリング練習会.png" alt="浅間温泉♨ジャグリング練習会"></a></li>
+        <li><a href="sponsor.html#sponsor-juggleclash"><img src="assets/sponsors/JUGGLE CLASH.png" alt="JUGGLE CLASH"></a></li>
+        <li><a href="sponsor.html#sponsor-jugglingnext"><img src="assets/sponsors/Juggling Next.png" alt="Juggling Next"></a></li>
+        <li><a href="sponsor.html#sponsor-naranja"><img src="assets/sponsors/naranja-juggling-600x180.png" alt="ジャグリングショップ ナランハ"></a></li>
+      </ul>
+      <ul class="sponsor-marquee-list" aria-hidden="true">
+        <li><a href="sponsor.html#sponsor-jugunagi" tabindex="-1"><img src="assets/sponsors/じゃぐなぎ.JPG" alt=""></a></li>
+        <li><a href="sponsor.html#sponsor-haga" tabindex="-1"><img src="assets/sponsors/芳賀飯店.png" alt=""></a></li>
+        <li><a href="sponsor.html#sponsor-haruka" tabindex="-1"><img src="assets/sponsors/MUSEUM.jpg" alt=""></a></li>
+        <li><a href="sponsor.html#sponsor-harepizza" tabindex="-1"><img src="assets/sponsors/晴れピザ.png" alt=""></a></li>
+        <li><a href="sponsor.html#sponsor-japsa" tabindex="-1"><img src="assets/sponsors/全日本皿回し協会.png" alt=""></a></li>
+        <li><a href="sponsor.html#sponsor-kiboshido" tabindex="-1"><img src="assets/sponsors/貴星堂.jpg" alt=""></a></li>
+        <li><a href="sponsor.html#sponsor-latte" tabindex="-1"><img src="assets/sponsors/らて.png" alt=""></a></li>
+        <li><a href="sponsor.html#sponsor-03sedai" tabindex="-1"><img src="assets/sponsors/03世代動画 in JJF2026.png" alt=""></a></li>
+        <li><a href="sponsor.html#sponsor-shinshu" tabindex="-1"><img src="assets/sponsors/信州ジャグリング劇場.jpg" alt=""></a></li>
+        <li><a href="sponsor.html#sponsor-asama" tabindex="-1"><img src="assets/sponsors/浅間温泉ジャグリング練習会.png" alt=""></a></li>
+        <li><a href="sponsor.html#sponsor-juggleclash" tabindex="-1"><img src="assets/sponsors/JUGGLE CLASH.png" alt=""></a></li>
+        <li><a href="sponsor.html#sponsor-jugglingnext" tabindex="-1"><img src="assets/sponsors/Juggling Next.png" alt=""></a></li>
+        <li><a href="sponsor.html#sponsor-naranja" tabindex="-1"><img src="assets/sponsors/naranja-juggling-600x180.png" alt=""></a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container fade-in">
+    <div class="cta-row">
+      <a href="sponsor.html" class="cta-btn outline">ご協賛・カンパを見る</a>
     </div>
   </div>
 </section>
@@ -179,6 +251,7 @@
       <a href="entry.html">出場エントリー</a>
       <a href="performer.html">出場者一覧</a>
       <a href="timetable.html">スケジュール</a>
+      <a href="vote.html">投票方法</a>
       <a href="goods.html">物販・出店</a>
       <a href="sponsor.html">ご協賛・カンパ</a>
       <a href="access.html">アクセス</a>
@@ -224,7 +297,7 @@ document.querySelectorAll('[data-acc]').forEach(p => {
 /* ── スクロールフェードイン ── */
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.06 });
+}, { threshold: 0 }); /* 0＝少しでも画面に入ったら表示（縦に長いセクションがスマホで表示されない対策。旧：0.06） */
 document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
 </script>
 </body>

@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>投票方法 | 第5回紅白ジャグリング大会</title>
+<meta name="description" content="第5回紅白ジャグリング大会の観客投票の方法。会場受付のQRコードから投票システムにアクセスし、ブロックごとに「難易度」「演技構成」「好み」の3項目で紅組・白組に投票します。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Yuji+Syuku&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&display=swap" rel="stylesheet">
+<link rel="icon" href="assets/aja-logo.PNG" type="image/png">
+<link rel="stylesheet" href="assets/style.css?v=20261208">
+</head>
+<body>
+
+<!-- ========== HEADER ========== -->
+<header>
+  <div class="header-inner">
+    <a href="index.html" class="header-logo">
+      <!-- ▼ ロゴ完成後：assets/logo.svg を配置すれば表示。無ければ自動で非表示 ▼ -->
+      <img class="header-logo-img" src="assets/logo.svg" alt="第5回紅白ジャグリング大会 ロゴ" onerror="this.remove()">
+      <span class="header-logo-text">第5回<span class="ko-red">紅</span><span class="ko-gold">白</span>ジャグリング大会</span>
+    </a>
+    <nav class="nav">
+      <div class="nav-item">
+        <button class="nav-parent">MENU<span class="caret"></span></button>
+        <div class="dropdown">
+          <a href="index.html#about">紅白ジャグリング大会とは</a>
+          <a href="rule.html">競技概要</a>
+          <a href="about.html">運営</a>
+          <a href="contact.html">お問い合わせ・FAQ</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-parent">出場する<span class="caret"></span></button>
+        <div class="dropdown">
+          <a href="rule.html">競技概要</a>
+          <a href="performer.html">出場者一覧</a>
+          <a href="entry.html">出場エントリー</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-parent">観覧する<span class="caret"></span></button>
+        <div class="dropdown">
+          <a href="index.html#watch">観覧方法</a>
+          <a href="performer.html">出場者一覧</a>
+          <a href="timetable.html">スケジュール</a>
+          <a href="vote.html" class="current">投票方法</a>
+          <a href="access.html">アクセス</a>
+          <a href="goods.html">物販・出店</a>
+        </div>
+      </div>
+      <div class="nav-item">
+        <button class="nav-parent">応援する<span class="caret"></span></button>
+        <div class="dropdown">
+          <a href="sponsor.html">ご協賛・カンパ</a>
+          <a href="goods.html">物販・出店</a>
+        </div>
+      </div>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- ========== MOBILE DRAWER（アコーディオン） ========== -->
+<nav class="nav-drawer" id="drawer" aria-hidden="true">
+  <button class="acc-parent" data-acc>MENU<span class="caret"></span></button>
+  <div class="acc-panel">
+    <a href="index.html#about">紅白ジャグリング大会とは</a>
+    <a href="rule.html">競技概要</a>
+    <a href="about.html">運営</a>
+    <a href="contact.html">お問い合わせ・FAQ</a>
+  </div>
+  <button class="acc-parent" data-acc>出場する<span class="caret"></span></button>
+  <div class="acc-panel">
+    <a href="rule.html">競技概要</a>
+    <a href="performer.html">出場者一覧</a>
+    <a href="entry.html">出場エントリー</a>
+  </div>
+  <button class="acc-parent" data-acc>観覧する<span class="caret"></span></button>
+  <div class="acc-panel">
+    <a href="index.html#watch">観覧方法</a>
+    <a href="performer.html">出場者一覧</a>
+    <a href="timetable.html">スケジュール</a>
+    <a href="vote.html" class="current">投票方法</a>
+    <a href="access.html">アクセス</a>
+    <a href="goods.html">物販・出店</a>
+  </div>
+  <button class="acc-parent" data-acc>応援する<span class="caret"></span></button>
+  <div class="acc-panel">
+    <a href="sponsor.html">ご協賛・カンパ</a>
+    <a href="goods.html">物販・出店</a>
+  </div>
+</nav>
+
+<!-- ========== PAGE HERO ========== -->
+<section class="page-hero page-hero--center">
+  <div class="page-hero-inner">
+    <h1 class="page-hero-title page-hero-title--plain">投票方法</h1>
+  </div>
+</section>
+
+<!-- ========== BREADCRUMB ========== -->
+<nav class="breadcrumb" aria-label="パンくずリスト">
+  <a href="index.html">HOME</a>
+  <span class="sep">›</span>
+  <span class="current">投票方法</span>
+</nav>
+
+<!-- ========== 投票の流れ ========== -->
+<section class="section-block" style="padding-top:32px">
+  <div class="container fade-in">
+    <div class="sec-head">
+      <div class="ja"><span class="accent">投票</span>の流れ</div>
+    </div>
+    <p>本大会の勝敗は、会場の皆様による<strong style="color:var(--deep)">「観客投票」</strong>で決まります。投票は、スマートフォンから投票システムを使って行います。</p>
+
+    <div class="rule-box">
+      <p><strong style="color:var(--deep)">STEP 1　投票システムにアクセス</strong></p>
+      <p>会場受付にあるQRコードをスマートフォンで読み取り、投票システムにアクセスしてください。</p>
+    </div>
+
+    <div class="rule-box">
+      <p><strong style="color:var(--deep)">STEP 2　ブロックごとに投票</strong></p>
+      <p>各ブロックの終了後に、投票システムから投票してください。「難易度」「演技構成」「好み」の3項目それぞれについて、紅組・白組のどちらが全体的に優れていたかを選んで投票します。</p>
+      <p class="note-text">※ 各ブロックの出場者全員の演技を観ていない場合、そのブロックには投票できません。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 投票項目と得点（競技概要より抜粋） ========== -->
+<section class="section-block alt">
+  <div class="container fade-in">
+    <div class="sec-head">
+      <div class="ja"><span class="accent">投票項目</span>と得点</div>
+    </div>
+    <p>投票の項目は「難易度」「演技構成」「好み」の3項目です。それぞれ1票につき、「難易度」「演技構成」は<strong style="color:var(--deep)">2点</strong>、「好み」は<strong style="color:var(--deep)">1点</strong>とします。</p>
+    <p>全ブロック終了後に総合得票点数を算出し、より多くの点数を獲得した組を勝利とします。</p>
+
+    <div class="rule-table-wrap">
+      <table class="rule-table table-3col">
+        <caption>各ブロックの観客投票の得点例（Aブロックの例）</caption>
+        <thead>
+          <tr><th>Aブロック</th><th class="th-red">紅組</th><th class="th-white">白組</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>難易度（2点）</td><td></td><td class="mark">○</td></tr>
+          <tr><td>演技構成（2点）</td><td></td><td class="mark">○</td></tr>
+          <tr><td>好み（1点）</td><td class="mark">○</td><td></td></tr>
+          <tr><td><strong>得点</strong></td><td><strong>1点</strong></td><td><strong>4点</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p class="sub-head" style="margin-top:34px">各投票項目の説明</p>
+
+    <div class="rule-box">
+      <p><strong style="color:var(--deep)">《難易度》</strong></p>
+      <p>その演技や演技中に行われている技の「難しさ」を評価します。「難しさ」の定義は観客一人一人に委ねることとし、その評価に正解/不正解は無いものとします。</p>
+    </div>
+
+    <div class="rule-box">
+      <p><strong style="color:var(--deep)">《演技構成》</strong></p>
+      <p>技の魅せ方や音楽との調和等、その演技全体のクオリティの高さを総合的に評価します。その評価基準は観客一人一人に委ねることとし、その評価に正解/不正解は無いものとします。</p>
+    </div>
+
+    <div class="rule-box">
+      <p><strong style="color:var(--deep)">《好み》</strong></p>
+      <p>その人のジャグリングに対して感じた「良さ」を評価します。「難易度」「演技構成」はもちろんのこと、上記2項目では評価しきれない項目についても評価の対象となります。</p>
+      <p>「良さ」の定義は観客一人一人に委ねることとし、その評価に正解/不正解は無いものとします。ただし、演技の内容と関係のない、例えば演者個人やチームに対する個人的な感情等は評価に含めてはなりません。</p>
+    </div>
+
+    <p class="note-text">※ 評価の参考となる詳しい説明は、<a href="rule.html">競技概要</a>をご覧ください。</p>
+  </div>
+</section>
+
+<!-- ========== 投票時の注意事項（競技概要より抜粋） ========== -->
+<section class="section-block">
+  <div class="container fade-in">
+    <div class="sec-head">
+      <div class="ja">投票時の<span class="accent">注意事項</span></div>
+    </div>
+    <ul>
+      <li>各ブロックの出場者全員の演技を観ていない場合、そのブロックへの投票権はありません。<br><span class="note-text">例：Aブロックの途中から観た場合、Aブロックには投票できません。続くBブロックは、全員の演技を観れば投票できます。</span></li>
+      <li>同一人物による二重投票は禁止です。</li>
+      <li>他の方へ、特定の組への投票を強要することは禁止です。</li>
+      <li>大会出場者は、ご自身が出場したブロック以外であれば投票できます。自分の組を贔屓することなく、公平に判断して投票してください。</li>
+    </ul>
+
+    <div class="cta-row">
+      <a href="timetable.html" class="cta-btn outline">スケジュールを見る</a>
+      <a href="rule.html" class="cta-btn outline">競技概要を見る</a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="container">
+    <p class="footer-logo">第5回<span class="ko-red">紅</span><span class="ko-gold">白</span>ジャグリング大会</p>
+    <div class="footer-links">
+      <a href="rule.html">競技概要</a>
+      <a href="entry.html">出場エントリー</a>
+      <a href="performer.html">出場者一覧</a>
+      <a href="timetable.html">スケジュール</a>
+      <a href="vote.html">投票方法</a>
+      <a href="goods.html">物販・出店</a>
+      <a href="sponsor.html">ご協賛・カンパ</a>
+      <a href="access.html">アクセス</a>
+      <a href="about.html">運営</a>
+      <a href="contact.html">お問い合わせ・FAQ</a>
+    </div>
+    <div class="footer-sns">
+      <a href="https://x.com/AJA_Juggling" target="_blank" rel="noopener">公式X</a>
+      <a href="https://www.instagram.com/aichijugglingassociation/" target="_blank" rel="noopener">公式Instagram</a>
+    </div>
+    <p class="copyright">© 愛知ジャグリング協会</p>
+  </div>
+</footer>
+
+<script>
+/* ── ハンバーガー / ドロワー ── */
+const btn    = document.getElementById('hamburger');
+const drawer = document.getElementById('drawer');
+function toggleDrawer(forceClose){
+  const open = forceClose ? false : !drawer.classList.contains('open');
+  drawer.classList.toggle('open', open);
+  btn.classList.toggle('open', open);
+  btn.setAttribute('aria-expanded', open);
+  drawer.setAttribute('aria-hidden', !open);
+}
+btn.addEventListener('click', e => { e.stopPropagation(); toggleDrawer(); });
+drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleDrawer(true)));
+document.addEventListener('click', e => {
+  if (drawer.classList.contains('open') && !drawer.contains(e.target) && !btn.contains(e.target)) toggleDrawer(true);
+});
+/* ── モバイル：ドロワー内アコーディオン開閉 ── */
+document.querySelectorAll('[data-acc]').forEach(p => {
+  p.addEventListener('click', () => {
+    const panel = p.nextElementSibling;
+    const isOpen = p.classList.contains('open');
+    document.querySelectorAll('.acc-parent').forEach(o => {
+      o.classList.remove('open');
+      if (o.nextElementSibling) o.nextElementSibling.style.maxHeight = null;
+    });
+    if (!isOpen) { p.classList.add('open'); panel.style.maxHeight = panel.scrollHeight + 'px'; }
+  });
+});
+/* ── スクロールフェードイン ── */
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0 }); /* 0＝少しでも画面に入ったら表示（縦に長いセクションがスマホで表示されない対策。旧：0.06） */
+document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

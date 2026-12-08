@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Yuji+Syuku&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/aja-logo.PNG" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=20261124">
+<link rel="stylesheet" href="assets/style.css?v=20261208">
 </head>
 <body>
 
@@ -25,6 +25,8 @@
       <div class="nav-item">
         <button class="nav-parent">MENU<span class="caret"></span></button>
         <div class="dropdown">
+          <a href="index.html#about">紅白ジャグリング大会とは</a>
+          <a href="rule.html">競技概要</a>
           <a href="about.html">運営</a>
           <a href="contact.html">お問い合わせ・FAQ</a>
         </div>
@@ -33,15 +35,17 @@
         <button class="nav-parent">出場する<span class="caret"></span></button>
         <div class="dropdown">
           <a href="rule.html">競技概要</a>
-          <a href="entry.html">出場エントリー</a>
           <a href="performer.html">出場者一覧</a>
+          <a href="entry.html">出場エントリー</a>
         </div>
       </div>
       <div class="nav-item">
         <button class="nav-parent">観覧する<span class="caret"></span></button>
         <div class="dropdown">
+          <a href="index.html#watch">観覧方法</a>
           <a href="performer.html">出場者一覧</a>
           <a href="timetable.html">スケジュール</a>
+          <a href="vote.html">投票方法</a>
           <a href="access.html">アクセス</a>
           <a href="goods.html">物販・出店</a>
         </div>
@@ -64,19 +68,23 @@
 <nav class="nav-drawer" id="drawer" aria-hidden="true">
   <button class="acc-parent" data-acc>MENU<span class="caret"></span></button>
   <div class="acc-panel">
+    <a href="index.html#about">紅白ジャグリング大会とは</a>
+    <a href="rule.html">競技概要</a>
     <a href="about.html">運営</a>
     <a href="contact.html">お問い合わせ・FAQ</a>
   </div>
   <button class="acc-parent" data-acc>出場する<span class="caret"></span></button>
   <div class="acc-panel">
     <a href="rule.html">競技概要</a>
-    <a href="entry.html">出場エントリー</a>
     <a href="performer.html">出場者一覧</a>
+    <a href="entry.html">出場エントリー</a>
   </div>
   <button class="acc-parent" data-acc>観覧する<span class="caret"></span></button>
   <div class="acc-panel">
+    <a href="index.html#watch">観覧方法</a>
     <a href="performer.html">出場者一覧</a>
     <a href="timetable.html">スケジュール</a>
+    <a href="vote.html">投票方法</a>
     <a href="access.html">アクセス</a>
     <a href="goods.html">物販・出店</a>
   </div>
@@ -102,7 +110,8 @@
 </nav>
 
 <!-- ========== ご協賛・カンパ ========== -->
-<section class="section-block" style="padding-top:32px">
+<!-- ▼ 協賛受付終了につき非表示（再表示するときは hidden を消す）▼ -->
+<section class="section-block alt" style="padding-top:32px" hidden>
   <div class="container fade-in">
     <div class="sec-head">
       <div class="ja"><span class="accent">ご協賛</span>のお願い ※受付は終了しました。</div>
@@ -138,8 +147,13 @@
 </section>
 
 <!-- ========== スポンサー様 ========== -->
-<section class="section-block alt">
+<section class="section-block" style="padding-top:32px">
   <div class="container fade-in">
+    <!-- ▼ 御礼・カンパのご案内 ▼ -->
+    <div style="margin-bottom:40px">
+      <p>本大会は多くのスポンサー様にご協賛いただき、開催しております。この場を借りて、心より御礼申し上げます。</p>
+      <p style="margin-bottom:0">また、本大会は会場受付にてカンパを募集しております。もしよろしければ、お気持ちをお寄せいただけますと幸いです。</p>
+    </div>
     <div class="sec-head">
       <div class="ja"><span class="accent">スポンサー様</span>のご紹介</div>
     </div>
@@ -159,7 +173,7 @@
         </div>
       </div>-->
     <div class="sponsor-list">
-      <div class="sponsor-item">
+      <div class="sponsor-item" id="sponsor-jugunagi">
         <div class="sponsor-logo-wrap">
           <img src="assets/sponsors/じゃぐなぎ.JPG" alt="じゃぐなぎ" class="sponsor-logo">
         </div>
@@ -168,7 +182,7 @@
           <p class="sponsor-desc">静岡県浜松市で活動する練習会、じゃぐなぎです。<br>来年2/27(土)に浜松スポーツジャグリング杯（通称じゃぐなぎ杯）を開催します！<br>1月からエントリー開始ですので参加ご検討ください！</p>
         </div>
       </div>
-      <div class="sponsor-item">
+      <div class="sponsor-item" id="sponsor-haga">
         <div class="sponsor-logo-wrap">
           <img src="assets/sponsors/芳賀飯店.png" alt="芳賀飯店" class="sponsor-logo">
         </div>
@@ -177,7 +191,7 @@
           <p class="sponsor-desc">「普通の炒飯を美味しく作りたい」 ディアボロ練習中にふと思ったことから、５年ほどで完成。 （レシピ割愛）</p>
         </div>
       </div>
-      <div class="sponsor-item">
+      <div class="sponsor-item" id="sponsor-haruka">
         <div class="sponsor-logo-wrap">
           <img src="assets/sponsors/MUSEUM.jpg" alt="MUSEUM" class="sponsor-logo">
         </div>
@@ -186,7 +200,7 @@
           <p class="sponsor-desc">12/26(土)、名古屋市の中川文化小劇場にて『MUSEUM』を開催します。<br>テーマは“採点不可能”。<br>演者それぞれの好き・こだわりを尊重し、十人十色の100点を楽しむ舞台を目指します。</p>
         </div>
       </div>
-      <div class="sponsor-item">
+      <div class="sponsor-item" id="sponsor-harepizza">
         <div class="sponsor-logo-wrap">
           <img src="assets/sponsors/晴れピザ.png" alt="晴れピザ" class="sponsor-logo">
         </div>
@@ -195,7 +209,7 @@
           <p class="sponsor-desc">愛知県田原市の「晴れピザ」です！<br>こだわりの北海道産小麦粉100%手伸ばし生地と250℃のジェットオーブンで焼き上げる、日常をちょっと特別にするテイクアウト＆店内飲食のピザ屋です。</p>
         </div>
       </div>
-      <div class="sponsor-item">
+      <div class="sponsor-item" id="sponsor-japsa">
         <div class="sponsor-logo-wrap">
           <img src="assets/sponsors/全日本皿回し協会.png" alt="全日本皿回し協会" class="sponsor-logo">
         </div>
@@ -204,7 +218,7 @@
           <p class="sponsor-desc">皿回しはとっても楽しいです！！<br>回すだけならすぐにできるし、より深く考えると、特性の違う道具、皿と棒から構成されていて研究のし甲斐があります！<br>全日本皿回し協会と皿回しをよろしくお願いします！</p>
         </div>
       </div>
-      <div class="sponsor-item">
+      <div class="sponsor-item" id="sponsor-kiboshido">
         <div class="sponsor-logo-wrap">
           <img src="assets/sponsors/貴星堂.jpg" alt="貴星堂" class="sponsor-logo">
         </div>
@@ -213,7 +227,7 @@
           <p class="sponsor-desc">こんにちは！貴星堂（きぼしどう）です！<br>普段はジャグラーやマジシャンとして活動していますが、趣味でぬいぐるみ制作や革細工を行ってます！<br>ぜひ見に来てください！</p>
         </div>
       </div>
-      <div class="sponsor-item">
+      <div class="sponsor-item" id="sponsor-latte">
         <div class="sponsor-logo-wrap">
           <img src="assets/sponsors/らて.png" alt="らて" class="sponsor-logo">
         </div>
@@ -222,7 +236,7 @@
           <p class="sponsor-desc">らてです。<br>ゆるっとジャグリングしながらイラストを描いています。</p>
         </div>
       </div>
-      <div class="sponsor-item">
+      <div class="sponsor-item" id="sponsor-03sedai">
         <div class="sponsor-logo-wrap">
           <img src="assets/sponsors/03世代動画 in JJF2026.png" alt="03世代動画 in JJF2026 運営" class="sponsor-logo">
         </div>
@@ -231,7 +245,7 @@
           <p class="sponsor-desc">がんばって作りました‼️<br>多くの人に観てもらいたいので、社会人パワーで協賛します。<a href="https://www.youtube.com/watch?v=9oKTwkzsMX8" target="_blank" rel="noopener">https://www.youtube.com/watch?v=9oKTwkzsMX8</a></p>
         </div>
       </div>
-      <div class="sponsor-item">
+      <div class="sponsor-item" id="sponsor-shinshu">
         <div class="sponsor-logo-wrap">
           <img src="assets/sponsors/信州ジャグリング劇場.jpg" alt="信州ジャグリング劇場" class="sponsor-logo">
         </div>
@@ -240,7 +254,7 @@
           <p class="sponsor-desc">2027年1月17日、長野県で初開催！<br>信州ジャグリング劇場は、順位を競わない発表会です。<br>初めて舞台に立つ人も、久しぶりに演技する人も、自分の演技を届けられる場所を目指します。<br>ぜひお越しください！</p>
         </div>
       </div>
-      <div class="sponsor-item">
+      <div class="sponsor-item" id="sponsor-asama">
         <div class="sponsor-logo-wrap">
           <img src="assets/sponsors/浅間温泉ジャグリング練習会.png" alt="浅間温泉ジャグリング練習会" class="sponsor-logo">
         </div>
@@ -249,7 +263,7 @@
           <p class="sponsor-desc">浅間温泉♨ジャグリング練習会は、温泉ソムリエ主催の、松本市を拠点にジャグリング×温泉で健康増進を目指す団体です。<br>2027年1月17日「信州ジャグリング劇場」初開催！<br>温泉に入って健康ジャグリング！</p>
         </div>
       </div>
-      <div class="sponsor-item">
+      <div class="sponsor-item" id="sponsor-juggleclash">
         <div class="sponsor-logo-wrap">
           <img src="assets/sponsors/JUGGLE CLASH.png" alt="JUGGLE CLASH" class="sponsor-logo">
         </div>
@@ -258,13 +272,22 @@
           <p class="sponsor-desc">愛知にもう一つ、チーム対抗の大会が誕生します！<br>5月1日（土）、南文化小劇場にて開催。<br>公式X：<a href="https://x.com/JUGGLE_CLASH" target="_blank" rel="noopener">https://x.com/JUGGLE_CLASH</a></p>
         </div>
       </div>
-      <div class="sponsor-item">
+      <div class="sponsor-item" id="sponsor-jugglingnext">
         <div class="sponsor-logo-wrap">
-          <img src="assets/sponsors/Juggling Next.png" alt="JUGGLE CLASH" class="sponsor-logo">
+          <img src="assets/sponsors/Juggling Next.png" alt="Juggling Next" class="sponsor-logo">
         </div>
         <div class="sponsor-info">
           <p class="sponsor-name">Juggling Next</p>
           <p class="sponsor-desc">「ジャグリングを、次へ」をコンセプトに、ジャグラーの皆様のステップアップの場として開催する大会です。<br>8月28日（土）南文化小劇場にて開催！<br>公式X：<a href="https://x.com/JugglingNext" target="_blank" rel="noopener">https://x.com/JugglingNext</a></p>
+        </div>
+      </div>  
+      <div class="sponsor-item" id="sponsor-naranja">
+        <div class="sponsor-logo-wrap">
+          <img src="assets/sponsors/naranja-juggling-600x180.png" alt="ジャグリングショップ ナランハ" class="sponsor-logo">
+        </div>
+        <div class="sponsor-info">
+          <p class="sponsor-name">ジャグリングショップ ナランハ</p>
+          <p class="sponsor-desc">1998年創業、日本初のジャグリング専門ショップ。<br>業界随一の取り扱い商品種を誇り、ジャグリング道具以外にも現在ではバルーン、バーツール関連にも事業を展開。</p>
         </div>
       </div>
     </div>
@@ -284,7 +307,7 @@
 </section>
 
 <!-- ========== 注目リターンのご紹介 ========== -->
-<section class="section-block" id="returns">
+<section class="section-block alt" id="returns">
   <div class="container fade-in">
     <div class="sec-head">
       <div class="ja"><span class="accent">注目リターン</span>のご紹介</div>
@@ -350,6 +373,7 @@
       <a href="entry.html">出場エントリー</a>
       <a href="performer.html">出場者一覧</a>
       <a href="timetable.html">スケジュール</a>
+      <a href="vote.html">投票方法</a>
       <a href="goods.html">物販・出店</a>
       <a href="sponsor.html">ご協賛・カンパ</a>
       <a href="access.html">アクセス</a>
@@ -395,7 +419,7 @@ document.querySelectorAll('[data-acc]').forEach(p => {
 /* ── スクロールフェードイン ── */
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.06 });
+}, { threshold: 0 }); /* 0＝少しでも画面に入ったら表示（縦に長いセクションがスマホで表示されない対策。旧：0.06） */
 document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
 </script>
 </body>

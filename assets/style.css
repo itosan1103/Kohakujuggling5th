@@ -12,7 +12,7 @@
   --off:    #faf7f3;   /* オフホワイト（背景） */
   --white:  #ffffff;
   --ink:    #1c1c1e;   /* 本文 */
-  --sub:    #6a5f5a;   /* 補助テキスト */
+  --sub:    #5a504b;   /* 補助テキスト（旧：#6a5f5a 視認性向上のため濃く） */
   --line:   #e6ded3;   /* 罫線 */
   --line2:  #efe9e0;
   --hh: 56px;
@@ -24,6 +24,7 @@ body{
   color:var(--ink);
   font-family:'Shippori Mincho',serif;
   font-size:15px;
+  font-weight:500;   /* 明朝の細さ対策（旧：400） */
   line-height:1.9;
   overflow-x:hidden;
   -webkit-font-smoothing:antialiased;
@@ -187,6 +188,11 @@ header{
   transition:background .2s;
 }
 .hero-cta-btn:hover{background:var(--deep2);color:var(--white);text-decoration:none;}
+.hero-cta-btn.outline{background:transparent;color:var(--deep);}
+.hero-cta-btn.outline:hover{background:rgba(177,18,38,.06);color:var(--deep);}
+.hero-quick{display:flex;flex-wrap:wrap;gap:12px;}
+#about,#watch{scroll-margin-top:var(--hh);} /* ヘッダーメニューからのジャンプ先 */
+.hero-quick .hero-cta-btn{width:220px;text-align:center;border:1.5px solid var(--deep);} /* 2つのボタンを同じサイズに */
 
 /* ---------- PC：キービジュアル＋タイトルの2カラム（≥820px／ナビ切替と同じ） ---------- */
 @media (min-width:820px){
@@ -282,7 +288,10 @@ footer::before{content:'';position:absolute;top:-1px;left:0;right:0;height:4px;b
 .hero{padding:20px 18px 34px;}                                    /* 旧：7vh 18px 6vh */
 .hero-bottom{flex-direction:column;align-items:stretch;gap:16px;} /* 旧：gap:20px */
   .hero-cta-btn{text-align:center;}
-  .cta-btn{max-width:none;}
+  .hero-quick{flex-direction:column;align-items:center;gap:14px;}
+  /* ボタン幅を全ページで統一（幅いっぱい・最大320px）。旧：トップのヒーローは220px固定、CTAは上限なし */
+  .cta-btn,
+  .hero-quick .hero-cta-btn{width:100%;max-width:320px;}
   .footer-links{gap:2px 10px;}
 }
 
@@ -369,7 +378,7 @@ footer::before{content:'';position:absolute;top:-1px;left:0;right:0;height:4px;b
 .note-text{font-size:13px;color:var(--sub);}
 .quote-box{
   background:rgba(177,18,38,.03);border:1px dashed var(--line);border-radius:10px;
-  padding:18px 20px;margin:12px 0;font-size:13.5px;color:#555;line-height:1.9;
+  padding:18px 20px;margin:12px 0;font-size:13.5px;color:var(--ink);line-height:1.9;
 }
 .quote-box .q-label{font-size:12px;color:var(--deep);font-weight:700;letter-spacing:.1em;margin-bottom:6px;}
 .quote-box p:last-child{margin-bottom:0;}
@@ -445,15 +454,51 @@ footer::before{content:'';position:absolute;top:-1px;left:0;right:0;height:4px;b
 .sponsor-logo-wrap{flex:0 0 300px;}
 .sponsor-logo{width:300px;height:300px;object-fit:contain;background:#fff;border:1px solid var(--line2);border-radius:8px;}
 .sponsor-info{flex:1;min-width:0;}
+/* トップのロゴから飛んできたとき：ヘッダーに隠れない位置で止め、該当カードを強調 */
+.sponsor-item{scroll-margin-top:calc(var(--hh) + 12px);transition:border-color .3s,box-shadow .3s;}
+.sponsor-item:target{border-color:var(--deep);box-shadow:0 0 0 3px rgba(177,18,38,.12);}
+html:has(.sponsor-item:target){scroll-behavior:auto;} /* 別ページから飛んできたときは、なめらかスクロールせず一気に移動 */
 .sponsor-name{font-size:16px;font-weight:700;margin-bottom:6px;}
-.sponsor-desc{font-size:13.5px;color:#444;line-height:1.8;margin-bottom:0;text-align:left;}
+.sponsor-desc{font-size:13.5px;color:var(--ink);line-height:1.8;margin-bottom:0;text-align:left;}
 @media (max-width:479px){
   .sponsor-item{flex-direction:column;align-items:center;text-align:center;}
 }
 .sponsor-name-list{margin-top:26px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:20px 22px;text-align:center;}
 .sponsor-name-list-label{font-weight:700;font-size:14px;color:var(--deep);margin-bottom:10px;}
 .sponsor-name-items{list-style:none;padding:0;display:flex;flex-direction:column;align-items:center;gap:6px;}
-.sponsor-name-items li{margin:0;font-size:14px;}
+.sponsor-name-items li{margin:0;font-size:16px;font-weight:600;color:var(--ink);}
+
+/* ---------- トップ：スポンサーロゴが右から左へ流れる帯（index.html #sponsor） ----------
+   ・ロゴは枠なしで幅をそろえて表示（高さは各画像の縦横比のまま。横長ロゴだけ大きく見えないように）
+   ・同じロゴ一覧の <ul> を2つ並べ、帯全体を半分（＝1一覧分）動かして切れ目なくループ
+   ・ロゴの幅＝--logo-w、ロゴの間隔＝--logo-gap、速さ＝--marquee-duration（大きいほどゆっくり）
+   ・超ワイド画面でループの切れ目が見えないよう、帯の幅は最大1920pxで中央寄せ */
+.sponsor-marquee{
+  --logo-w:120px;--logo-gap:32px;--marquee-duration:40s;
+  overflow:hidden;margin:24px auto 0;max-width:1920px;padding:6px 0; /* padding：キーボード選択時の枠線が切れないように */
+  -webkit-mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);
+          mask-image:linear-gradient(to right,transparent 0,#000 8%,#000 92%,transparent 100%);
+}
+.sponsor-marquee-track{display:flex;width:max-content;animation:sponsor-marquee var(--marquee-duration) linear infinite;}
+.sponsor-marquee-list{display:flex;align-items:center;flex-shrink:0;gap:var(--logo-gap);margin:0;padding:0 var(--logo-gap) 0 0;list-style:none;}
+.sponsor-marquee-list li{flex:0 0 auto;margin:0;}
+.sponsor-marquee-list img{width:var(--logo-w);height:auto;max-width:none;}
+/* 各ロゴ＝スポンサーページの紹介カード（sponsor.html#sponsor-○○）へのリンク */
+.sponsor-marquee-list a{display:block;transition:opacity .2s;}
+.sponsor-marquee-list a:hover{opacity:.7;}
+.sponsor-marquee-list a:focus-visible{outline:2px solid var(--deep);outline-offset:3px;}
+@keyframes sponsor-marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+@media (hover:hover){ .sponsor-marquee:hover .sponsor-marquee-track{animation-play-state:paused;} } /* PC：マウスを乗せると一時停止 */
+.sponsor-marquee:focus-within .sponsor-marquee-track{animation-play-state:paused;} /* キーボードで選択中も一時停止 */
+@media (min-width:768px){
+  .sponsor-marquee{--logo-w:160px;--logo-gap:48px;--marquee-duration:50s;margin-top:32px;}
+}
+@media (prefers-reduced-motion: reduce){ /* 動きを減らす設定の端末：流さずに並べて表示 */
+  .sponsor-marquee{-webkit-mask-image:none;mask-image:none;padding:0 20px;}
+  .sponsor-marquee-track{animation:none;width:auto;}
+  .sponsor-marquee-list{flex-wrap:wrap;justify-content:center;padding:0;}
+  .sponsor-marquee-list[aria-hidden="true"]{display:none;}
+}
 
 /* ---------- 注目リターン詳細 ---------- */
 #returns{scroll-margin-top:calc(var(--hh) + 12px);}
@@ -484,7 +529,7 @@ footer::before{content:'';position:absolute;top:-1px;left:0;right:0;height:4px;b
 .goods-name{font-size:14.5px;font-weight:700;}
 .goods-price{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--deep);line-height:1.3;}
 .goods-price small{font-size:12px;font-family:'Shippori Mincho',serif;color:var(--sub);}
-.goods-desc{font-size:12.5px;color:#555;line-height:1.7;margin-bottom:0;}
+.goods-desc{font-size:12.5px;color:var(--ink);line-height:1.7;margin-bottom:0;}
 
 /* ==========================================================================
    画像掲載（演技順・タイムテーブル）と2日間開催用の日付見出し
@@ -509,7 +554,7 @@ footer::before{content:'';position:absolute;top:-1px;left:0;right:0;height:4px;b
 .division-card{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:18px 20px;}
 .div-name{font-size:16px;font-weight:700;margin-bottom:4px;}
 .div-role{font-size:12.5px;color:var(--deep);font-weight:600;margin-bottom:6px;}
-.div-desc{font-size:13px;color:#555;line-height:1.8;margin-bottom:0;}
+.div-desc{font-size:13px;color:var(--ink);line-height:1.8;margin-bottom:0;}
 /* ==========================================================================
    FAQ（contact.html）
 ========================================================================== */

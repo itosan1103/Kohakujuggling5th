@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Yuji+Syuku&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/aja-logo.PNG" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=20261124">
+<link rel="stylesheet" href="assets/style.css?v=20261208">
 </head>
 <body>
 
@@ -25,6 +25,8 @@
       <div class="nav-item">
         <button class="nav-parent">MENU<span class="caret"></span></button>
         <div class="dropdown">
+          <a href="index.html#about">紅白ジャグリング大会とは</a>
+          <a href="rule.html">競技概要</a>
           <a href="about.html">運営</a>
           <a href="contact.html">お問い合わせ・FAQ</a>
         </div>
@@ -33,15 +35,17 @@
         <button class="nav-parent">出場する<span class="caret"></span></button>
         <div class="dropdown">
           <a href="rule.html">競技概要</a>
-          <a href="entry.html" class="current">出場エントリー</a>
           <a href="performer.html">出場者一覧</a>
+          <a href="entry.html" class="current">出場エントリー</a>
         </div>
       </div>
       <div class="nav-item">
         <button class="nav-parent">観覧する<span class="caret"></span></button>
         <div class="dropdown">
+          <a href="index.html#watch">観覧方法</a>
           <a href="performer.html">出場者一覧</a>
           <a href="timetable.html">スケジュール</a>
+          <a href="vote.html">投票方法</a>
           <a href="access.html">アクセス</a>
           <a href="goods.html">物販・出店</a>
         </div>
@@ -64,19 +68,23 @@
 <nav class="nav-drawer" id="drawer" aria-hidden="true">
   <button class="acc-parent" data-acc>MENU<span class="caret"></span></button>
   <div class="acc-panel">
+    <a href="index.html#about">紅白ジャグリング大会とは</a>
+    <a href="rule.html">競技概要</a>
     <a href="about.html">運営</a>
     <a href="contact.html">お問い合わせ・FAQ</a>
   </div>
   <button class="acc-parent" data-acc>出場する<span class="caret"></span></button>
   <div class="acc-panel">
     <a href="rule.html">競技概要</a>
-    <a href="entry.html" class="current">出場エントリー</a>
     <a href="performer.html">出場者一覧</a>
+    <a href="entry.html" class="current">出場エントリー</a>
   </div>
   <button class="acc-parent" data-acc>観覧する<span class="caret"></span></button>
   <div class="acc-panel">
+    <a href="index.html#watch">観覧方法</a>
     <a href="performer.html">出場者一覧</a>
     <a href="timetable.html">スケジュール</a>
+    <a href="vote.html">投票方法</a>
     <a href="access.html">アクセス</a>
     <a href="goods.html">物販・出店</a>
   </div>
@@ -109,7 +117,7 @@
 <section class="section-block" style="padding-top:32px">
   <div class="container fade-in">
     <div class="sec-head">
-      <div class="ja">エントリー方法</div>
+      <div class="ja">エントリー方法 ※受付は終了しました</div>
     </div>
     <p>本大会のエントリーは、Googleフォームを用いて行います。出場希望者は、エントリー受付期間中にGoogleフォームに回答をすることでエントリーが可能です。個人、チームのどちらでもエントリーが可能であり、どちらの場合も1組の出場者として扱います。</p>
     <p>また、本大会では、個人またはチームでのエントリーに加え、3組でエントリーする「<strong style="color:var(--deep)">トリプルエントリー制度</strong>」を設けます。</p>
@@ -214,7 +222,7 @@
 <section class="section-block alt">
   <div class="container fade-in">
     <div class="sec-head">
-      <div class="ja">エントリー受付期間</div>
+      <div class="ja">エントリー受付期間 ※受付は終了しました</div>
     </div>
 
     <div class="rule-table-wrap">
@@ -258,6 +266,7 @@
       <a href="entry.html">出場エントリー</a>
       <a href="performer.html">出場者一覧</a>
       <a href="timetable.html">スケジュール</a>
+      <a href="vote.html">投票方法</a>
       <a href="goods.html">物販・出店</a>
       <a href="sponsor.html">ご協賛・カンパ</a>
       <a href="access.html">アクセス</a>
@@ -303,7 +312,7 @@ document.querySelectorAll('[data-acc]').forEach(p => {
 /* ── スクロールフェードイン ── */
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.06 });
+}, { threshold: 0 }); /* 0＝少しでも画面に入ったら表示（縦に長いセクションがスマホで表示されない対策。旧：0.06） */
 document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
 </script>
 </body>

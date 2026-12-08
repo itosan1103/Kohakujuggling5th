@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;700;800&family=Yuji+Syuku&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;1,300;1,500&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/aja-logo.PNG" type="image/png">
-<link rel="stylesheet" href="assets/style.css?v=20261124">
+<link rel="stylesheet" href="assets/style.css?v=20261208">
 </head>
 <body>
 
@@ -25,6 +25,8 @@
       <div class="nav-item">
         <button class="nav-parent">MENU<span class="caret"></span></button>
         <div class="dropdown">
+          <a href="index.html#about">紅白ジャグリング大会とは</a>
+          <a href="rule.html">競技概要</a>
           <a href="about.html">運営</a>
           <a href="contact.html">お問い合わせ・FAQ</a>
         </div>
@@ -33,15 +35,17 @@
         <button class="nav-parent">出場する<span class="caret"></span></button>
         <div class="dropdown">
           <a href="rule.html">競技概要</a>
-          <a href="entry.html">出場エントリー</a>
           <a href="performer.html">出場者一覧</a>
+          <a href="entry.html">出場エントリー</a>
         </div>
       </div>
       <div class="nav-item">
         <button class="nav-parent">観覧する<span class="caret"></span></button>
         <div class="dropdown">
+          <a href="index.html#watch">観覧方法</a>
           <a href="performer.html">出場者一覧</a>
           <a href="timetable.html">スケジュール</a>
+          <a href="vote.html">投票方法</a>
           <a href="access.html">アクセス</a>
           <a href="goods.html">物販・出店</a>
         </div>
@@ -64,19 +68,23 @@
 <nav class="nav-drawer" id="drawer" aria-hidden="true">
   <button class="acc-parent" data-acc>MENU<span class="caret"></span></button>
   <div class="acc-panel">
+    <a href="index.html#about">紅白ジャグリング大会とは</a>
+    <a href="rule.html">競技概要</a>
     <a href="about.html">運営</a>
     <a href="contact.html">お問い合わせ・FAQ</a>
   </div>
   <button class="acc-parent" data-acc>出場する<span class="caret"></span></button>
   <div class="acc-panel">
     <a href="rule.html">競技概要</a>
-    <a href="entry.html">出場エントリー</a>
     <a href="performer.html">出場者一覧</a>
+    <a href="entry.html">出場エントリー</a>
   </div>
   <button class="acc-parent" data-acc>観覧する<span class="caret"></span></button>
   <div class="acc-panel">
+    <a href="index.html#watch">観覧方法</a>
     <a href="performer.html">出場者一覧</a>
     <a href="timetable.html">スケジュール</a>
+    <a href="vote.html">投票方法</a>
     <a href="access.html">アクセス</a>
     <a href="goods.html">物販・出店</a>
   </div>
@@ -107,7 +115,7 @@
     <div class="sec-head">
       <div class="ja">オリジナルグッズ</div>
     </div>
-    <p>第5回大会限定のオリジナルグッズを販売します。パーカー・トートバッグは事前予約も受け付けています。</p>
+    <p>第5回大会限定のオリジナルグッズを販売します。パーカー・トートバッグの事前予約は締め切りました。</p>
 
     <!-- ▼ グッズ一覧画像：assets/goods/goods-list.webp に配置（1600×1131px） ▼ -->
     <div class="goods-list-image">
@@ -125,12 +133,16 @@
         <li>パーカー（白・赤・黒／S・M・L・XL）各 ¥5,500</li>
         <li>トートバッグ ¥2,500</li>
       </ul>
-      <p>事前予約期限：<strong style="color:var(--deep)">2026年11月7日（土）まで</strong></p>
+      <p>事前予約期限：2026年11月7日（土）まで</p>
+      <p><strong style="color:var(--deep)">事前予約の受付は締め切りました。たくさんのご予約ありがとうございました。</strong><br>パーカー（黒／FREE SIZE）・トートバッグは当日販売もございます。</p>
+      <!-- ▼ 予約受付終了につき非表示 ▼
       <div style="margin-top:16px;display:flex;justify-content:center">
         <a href="https://docs.google.com/forms/d/e/1FAIpQLSfhQ-EoDjlPk8GjPzeXkKfHLHuDTSZI-ZUJ88i9y4uT7DPbkA/viewform" target="_blank" rel="noopener" class="cta-btn" style="width:100%;max-width:320px">
           事前予約はこちら
         </a>
       </div>
+      -->
+
     </div>
 
     <!-- ▼ 当日販売 ▼ -->
@@ -186,6 +198,7 @@
       <a href="entry.html">出場エントリー</a>
       <a href="performer.html">出場者一覧</a>
       <a href="timetable.html">タイムスケジュール</a>
+      <a href="vote.html">投票方法</a>
       <a href="goods.html">物販・出店</a>
       <a href="sponsor.html">ご協賛・カンパ</a>
       <a href="access.html">アクセス</a>
@@ -231,7 +244,7 @@ document.querySelectorAll('[data-acc]').forEach(p => {
 /* ── スクロールフェードイン ── */
 const obs = new IntersectionObserver(entries => {
   entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.06 });
+}, { threshold: 0 }); /* 0＝少しでも画面に入ったら表示（縦に長いセクションがスマホで表示されない対策。旧：0.06） */
 document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
 </script>
 </body>
